@@ -53,7 +53,7 @@ public class MechTrain {
     }
 
     public int mmToTicks(double mm) {
-        return (int) (mm * (ENCODER_TICKS_PER_REVOLUTION / WHEEL_DIAMETER_MM * PI));
+        return (int) (mm * (ENCODER_TICKS_PER_REVOLUTION / (WHEEL_DIAMETER_MM * PI)));
     }
 
     /**
@@ -171,6 +171,14 @@ public class MechTrain {
         front_right.setPower(0);
         back_left.setPower(0);
         back_right.setPower(0);
+    }
+
+    public void park(double park_pos_x_mm, double park_pos_y_mm){
+        int park_pos_x = mmToTicks(park_pos_x_mm);
+        int park_pos_y = mmToTicks(park_pos_y_mm);
+
+
+
     }
 
 }

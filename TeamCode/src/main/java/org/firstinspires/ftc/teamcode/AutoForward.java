@@ -1,12 +1,12 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.acmerobotics.dashboard.config.Config;
+
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 @Autonomous
-@Config
+
 public class AutoForward extends LinearOpMode {
     int target = 100;
     //длина/ширина 1 плитки в мм
@@ -14,7 +14,6 @@ public class AutoForward extends LinearOpMode {
     private MechTrain mechTrain;
     private Cannon cannon;
     private CannonGate pollenGate;
-    ElapsedTime timer =
 
     public void runOpMode()  throws InterruptedException{
         mechTrain = new MechTrain(this);
