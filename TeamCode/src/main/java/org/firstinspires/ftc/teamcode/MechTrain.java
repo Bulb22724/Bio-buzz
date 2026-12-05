@@ -56,6 +56,9 @@ public class MechTrain {
         return (int) (mm * (ENCODER_TICKS_PER_REVOLUTION / (WHEEL_DIAMETER_MM * PI)));
     }
 
+    public  int anglesToTicks(double angle) {
+        return (mmToTicks((angle * PI * 32.314)/180));
+    }
     /**
      * Метод, который устанавливает режим для всех моторов КБ
      *
@@ -67,7 +70,7 @@ public class MechTrain {
         back_left.setMode(mode);
         back_right.setMode(mode);
     }
-    //Возвращает [мощность мотора, i, предыдущая ошибка]
+    //Возвращает коэфициент p
     public List<Double> calc_e(int tx, int ty, int tr){
         double ex_f_l = tx - front_left.getCurrentPosition();
         double ex_f_r = tx - front_right.getCurrentPosition();
@@ -91,14 +94,18 @@ public class MechTrain {
 
         return List.of(efull_f_l, efull_f_r, efull_b_l, efull_b_r);
     }
+
     /**
-     * Проехать вперёд
-     * @param ty (double) целевое положение в мм
+     * Проезжает при помощи p регулятора заданное расстояние
+     *
+     * @param tx - расстояние в мм по x
+     * @param ty - расстояние в мм по y
+     * @param tr - поворот робота в градусах
      */
     public void auto_move_p(double tx, double ty, double tr) {
         int target_y = mmToTicks(ty);
         int target_x = mmToTicks(tx);
-        int target_r = mmToTicks(tr);
+        int target_r = anglesToTicks(tr);
 
         allSetMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         allSetMode(DcMotor.RunMode.RUN_USING_ENCODER);
