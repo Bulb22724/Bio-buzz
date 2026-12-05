@@ -26,6 +26,10 @@ public class ColorSensorExample extends LinearOpMode {
             telemetry.addData("hue in HSV", colorSensor.hue);
             telemetry.addData("saturation in HSV", colorSensor.sat);
             telemetry.addData("value in HSV", colorSensor.val);
+            telemetry.addData("count of pollen", colorSensor.counterPollen);
+            telemetry.addData("count of nectar", colorSensor.counterNectar);
+            telemetry.addData("is there nectar", colorSensor.isNectar);
+            telemetry.addData("is there pollen", colorSensor.isPollen);
             telemetry.update();
         }
     }

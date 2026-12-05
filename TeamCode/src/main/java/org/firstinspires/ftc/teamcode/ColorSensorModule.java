@@ -12,13 +12,18 @@ public class ColorSensorModule {
     public static int redL = 245;
     public static int blueL = 210;
     public static int blueH = 260;
-    public static double satThreshold = 30.0 / 255.0;
+    public static double satThreshold = 20.0 / 255.0;
     public static double valThreshold = 25.0 / 255.0;
     public int hue;
     public double sat;
     public double val;
 
     ColorSensor sensor;
+
+    public int counterNectar = 0;
+    public int counterPollen = 0;
+    public  boolean isNectar =  false;
+    public boolean isPollen = false;
 
     public ColorSensorModule(LinearOpMode opMode) {
         sensor = opMode.hardwareMap.get(ColorSensor.class, "color sensor");
@@ -27,6 +32,7 @@ public class ColorSensorModule {
         hue = hue();
         sat = saturation();
         val = value();
+        elementsCount();
     }
 
     /**
@@ -103,5 +109,28 @@ public class ColorSensorModule {
         }
 
     }
+
+    public void elementsCount(){
+        switch (colorRead()){
+            case "red":
+            case "blue":
+                if (!isNectar){
+                    counterNectar += 1;
+                }
+                isNectar = true;
+                break;
+            case "yellow":
+                if (!isPollen){
+                    counterPollen += 1;
+                }
+                isPollen = true;
+                break;
+            case "none":
+                isNectar = false;
+                isPollen = false;
+                break;
+        }
+    }
+
 
 }
