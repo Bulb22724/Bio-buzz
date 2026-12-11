@@ -32,9 +32,6 @@ public class AutoForward extends LinearOpMode {
 
         telemetry.addData("погрешность передвижения", MechTrain.delta);
 
-        mechTrain.auto_move_p(plate/2, plate*2, 0);
-        cannon.cannon_on_off();
-        sleep(500);
-        cannon.cannon_on_off();
+        mechTrain.auto_move_p(plate/2, 0, 0);
     }
 }
