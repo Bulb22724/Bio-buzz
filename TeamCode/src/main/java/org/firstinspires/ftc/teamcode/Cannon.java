@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
+import static java.lang.Math.abs;
+
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -15,6 +17,7 @@ public class Cannon {
     public final DcMotorEx cannon_motor;
     private final VoltageSensor volt_sensor;
     private final CannonGate linkedGate;
+    private static double cannon_power = 0.8;
 
     public Cannon(LinearOpMode opMode, String motor_name, CannonGate gate) {
         cannon_motor = opMode.hardwareMap.get(DcMotorEx.class, motor_name);
@@ -25,13 +28,14 @@ public class Cannon {
     //включение-выключение пушки с задержкой после запуска
     public void cannon_on_off() {
         cannon_on = !cannon_on;
-        cannon_motor.setPower(cannon_on ? 1 : 0);
+        cannon_motor.setPower(cannon_on ? cannon_power : 0);
     }
+    public void revers_cannon() {cannon_power = 0.6 - cannon_power;}
     //возращает раскрутился ли мотор на свою максимальную скорость
     public boolean is_cannon_ready() {
         double current_speed = velocity_cannon();
         double max_velocity_now = VELOCITY_AT_12V * volt_sensor.getVoltage() / 12;
-        return current_speed >= max_velocity_now - DELTA_VELOCITY;
+        return abs(current_speed) >= max_velocity_now - DELTA_VELOCITY;
     }
 
     // возвращает вращается ли колесо пушки
