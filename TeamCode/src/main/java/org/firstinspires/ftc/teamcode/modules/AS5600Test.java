@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.modules;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-@Autonomous
+@Autonomous(group = "Тесты")
 public class AS5600Test extends LinearOpMode {
     public AS5600 encoder;
     public void runOpMode() {

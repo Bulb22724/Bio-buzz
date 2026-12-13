@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.modules;
 
 import static java.lang.Math.PI;
 import static java.lang.Math.abs;
@@ -14,8 +14,8 @@ public class MechTrain {
     public static final double KB_GEAR_RATIO = 32.0 / 18.0;
     public static final double ENCODER_TICKS_PER_REVOLUTION = 751.8347107438016 / KB_GEAR_RATIO;
     public static final int WHEEL_DIAMETER_MM = 96;
-    LinearOpMode opMode;
-    DcMotor front_left, front_right, back_left, back_right;
+    public LinearOpMode opMode;
+    public DcMotor front_left, front_right, back_left, back_right;
     // ошибки к каждому мотору по их сокращенным названиям
     // максимальная погрешность, при которой продолжается автоматическое движение
     public static double delta = 10;

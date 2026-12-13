@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.modules;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -18,7 +18,7 @@ public class ColorSensorModule {
     public double sat;
     public double val;
 
-    ColorSensor sensor;
+    public ColorSensor sensor;
 
     public int counterNectar = 0;
     public int counterPollen = 0;
