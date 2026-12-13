@@ -23,13 +23,13 @@ public class test extends LinearOpMode {
         pollenGate = new CannonGate(this, "pollenGate");
         Cannon cannon = new Cannon(this, "cannon_motor", pollenGate);
         Zaxvat zaxvat = new Zaxvat(this, "zaxvat_motor");
-        pollenConveyor = new Conveyor(this);
+        pollenConveyor = new Conveyor(this, "pollen_conveyor");
         waitForStart();
 
         telemetry.addData("Положение заслонки", pollenGate.servo::getPosition);
         telemetry.addData("Скорость пушки", cannon::velocity_cannon);
         telemetry.addData("Достаточно для стрельбы", cannon::is_cannon_ready);
-        telemetry.addData("Состояние конвеера пыльцы", () -> pollenConveyor.isEnabled() ? (pollenConveyor.isGoingBackwards() ? "вращается назад" : "вращается вперёд") : "выключен");
+        telemetry.addData("Состояние конвеера пыльцы", () -> pollenConveyor.conveyorOn() ? "включен" : "выключен");
 
         while (opModeIsActive()) {
             mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger + gamepad1.right_trigger);
@@ -40,7 +40,7 @@ public class test extends LinearOpMode {
 
             if (gamepad1.x && !last_g1x) pollenGate.toggle();
 
-            if (gamepad1.y && !last_g1y) pollenConveyor.togglePower();
+            if (gamepad1.y && !last_g1y) pollenConveyor.toggle();
 
             //pollenGate.servo.setPosition(1 - ((gamepad1.right_stick_y + 1) / 2));
 
