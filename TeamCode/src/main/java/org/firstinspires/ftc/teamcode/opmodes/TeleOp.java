@@ -1,7 +1,8 @@
-package org.firstinspires.ftc.teamcode.opmode.remote;
+package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.modules.Zaxvat;
 import org.firstinspires.ftc.teamcode.modules.Cannon;
 import org.firstinspires.ftc.teamcode.modules.CannonGate;
 import org.firstinspires.ftc.teamcode.modules.Conveyor;
@@ -21,7 +22,8 @@ public class TeleOp extends LinearOpMode {
         pollenGate = new CannonGate(this, "pollenGate");
         Cannon cannon = new Cannon(this, "cannon_motor", pollenGate);
         Zaxvat zaxvat = new Zaxvat(this, "zaxvat_motor");
-        Conveyor conveyor = new Conveyor(this, "pollen_conveyor");
+        Conveyor conveyor = new Conveyor(this, "conveyorMotor");
+
         waitForStart();
 
         pollenGate.setExtended(true);
@@ -33,22 +35,22 @@ public class TeleOp extends LinearOpMode {
         telemetry.addLine("");
         telemetry.addData("заслонка пыльцы закрыта", pollenGate::getCurrentlyExtended);
         telemetry.addData("состояние заслонки пыльцы", pollenGate.servo::getPosition);
-        telemetry.addData("стреляло по идее включено", cannon::is_cannon_on);
+        telemetry.addData("стреляло по идее включено", cannon::is_on);
         telemetry.addData("мощность на стреляле", cannon.cannon_motor::getPower);
 
         while (opModeIsActive()) {
             mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
 
             if (gamepad1.a && !last_g1a) {
-                cannon.cannon_on_off();
-                conveyor.toggle();
+                cannon.on_off();
+                conveyor.on_off();
             }
-            
+            //включает захват и конвейер, переключает пушку на обратное вращение для отталкивания мячей
             if (gamepad1.b && !last_g1b) {
-                zaxvat.capture();
-                conveyor.toggle();
-                cannon.cannon_revers();
-                cannon.cannon_on_off();
+                zaxvat.on_off();
+                cannon.cannon_revers(); //в случае появления заслонки удалить эту и следущую строку
+                cannon.on_off();
+                conveyor.on_off();
             }
 
             //if (gamepad1.x && !last_g1x) pollenGate.toggle();

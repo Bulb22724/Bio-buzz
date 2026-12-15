@@ -1,11 +1,11 @@
-package org.firstinspires.ftc.teamcode.opmode.autonomous;
+package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.modules.AprilTagWebcam;
 
-@Autonomous(group = "Тесты")
+@Autonomous
 public class AprilTagTest extends LinearOpMode {
     public void runOpMode() {
         AprilTagWebcam webcam = new AprilTagWebcam(this);

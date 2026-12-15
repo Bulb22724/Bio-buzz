@@ -4,23 +4,24 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 public class Conveyor {
     public final DcMotorEx conveyor_motor;
-    private boolean enabled = false;
+    public static double conveyor_power = 0.4;
+
     public Conveyor (LinearOpMode opMode, String conveyor_name){
         conveyor_motor = opMode.hardwareMap.get(DcMotorEx.class, conveyor_name);
     }
-    public boolean conveyorOn() {
-        return enabled;
-    }
-    public void toggle() {
-        setState(!enabled);
-    }
 
-    public void setState(boolean newState) {
-        conveyor_motor.setPower(newState ? -1 : 0);
-        enabled = newState;
-    }
+    /**
+     * @return Включен ли конвейер
+     */
+    public boolean is_on() {return (conveyor_motor.getPower() != 0);}
 
-    public boolean getState() {
-        return enabled;
-    }
+    /**
+     * Включает/выключает конвейер
+     */
+    public void on_off() {conveyor_motor.setPower(is_on() ? conveyor_power : 0);}
+    /**
+     * Переключает на обратное вращение конвейер
+     */
+    public void revers() {conveyor_power = -conveyor_power;}
+
 }

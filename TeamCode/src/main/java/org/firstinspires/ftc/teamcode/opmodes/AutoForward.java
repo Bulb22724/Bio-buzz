@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmode.autonomous;
+package org.firstinspires.ftc.teamcode.opmodes;
 
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -35,6 +35,6 @@ public class AutoForward extends LinearOpMode {
 
         telemetry.addData("погрешность передвижения", MechTrain.delta);
 
-        mechTrain.auto_move_p(plate, 0, 0);
+        mechTrain.auto_move_p(plate/2, 0, 0);
     }
 }

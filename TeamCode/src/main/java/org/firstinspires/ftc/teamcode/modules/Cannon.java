@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.modules;
 
+import static java.lang.Math.abs;
+
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -14,32 +16,45 @@ public class Cannon {
     public static final double DELTA_VELOCITY = 40;
     public final DcMotorEx cannon_motor;
     private final VoltageSensor volt_sensor;
-    //private final CannonGate linkedGate;
-    private static double cannon_power = -1;
+    private final CannonGate linkedGate;
+    private static double cannon_power = 0.8;
+
     public Cannon(LinearOpMode opMode, String motor_name, CannonGate gate) {
         cannon_motor = opMode.hardwareMap.get(DcMotorEx.class, motor_name);
         volt_sensor = opMode.hardwareMap.voltageSensor.iterator().next();
-        //linkedGate = gate;
+        linkedGate = gate;
     }
 
-    //включение-выключение пушки с задержкой после запуска
-    public void cannon_on_off() {
+    /**
+     * Включает/выключает пушку
+     */
+    public void on_off() {
         cannon_on = !cannon_on;
         cannon_motor.setPower(cannon_on ? cannon_power : 0);
     }
-    //возращает раскрутился ли мотор на свою максимальную скорость
-    public boolean is_cannon_ready() {
-        double current_speed = velocity_cannon();
+    /**
+     * Переключает на обратное вращение колесо пушки
+     */
+    public void cannon_revers() {cannon_power = 0.6 - cannon_power;}
+
+    /**
+     * @return Раскручена ли колесо пушки на свою максимальную скорость
+     */
+    public boolean is_ready() {
+        double current_speed = velocity();
         double max_velocity_now = VELOCITY_AT_12V * volt_sensor.getVoltage() / 12;
-        return current_speed >= max_velocity_now - DELTA_VELOCITY;
+        return abs(current_speed) >= max_velocity_now - DELTA_VELOCITY;
     }
-    // возвращает вращается ли колесо пушки
-    public boolean is_cannon_on() {return cannon_on;}
-    public void cannon_revers() {
-        cannon_power = 1.4 - cannon_power;
-    }
-    // возвращает скорость колеса пушки
-    public double velocity_cannon() {return cannon_motor.getVelocity();}
+
+    /**
+     * @return включена ли пушка
+     */
+    public boolean is_on() {return cannon_on;}
+
+    /**
+     * @return скорость пушки в данный момент
+     */
+    public double velocity() {return cannon_motor.getVelocity();}
 
     /**
      * Проверить, является ли скорость мотора стрельбы достаточной

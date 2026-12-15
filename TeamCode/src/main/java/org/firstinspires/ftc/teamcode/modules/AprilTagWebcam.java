@@ -22,6 +22,7 @@ public class AprilTagWebcam {
 
     public AprilTagWebcam(LinearOpMode opMode) {
         this.telemetry = opMode.telemetry;
+
         processor = new AprilTagProcessor.Builder()
                 .setDrawCubeProjection(true)
                 .setDrawAxes(true)
