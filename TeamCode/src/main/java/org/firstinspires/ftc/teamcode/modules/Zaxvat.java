@@ -12,9 +12,18 @@ public class Zaxvat {
         capture_motor = opMode.hardwareMap.get(DcMotor.class, motor_name);
     }
 
-    //включение-выключение заксвата с задержкой после запуска
-    public void capture_on_off() {capture_motor.setPower(capture_on() ? capture_power : 0);}
-    //возвращает включен ли захват
-    public boolean capture_on() {return capture_motor.getPower() != 0;}
-    public void revers_capture() {capture_power = -capture_power;}
+    /**
+     * Включает/выключает захват
+     */
+    public void on_off() {capture_motor.setPower(is_on() ? capture_power : 0);}
+
+    /**
+     * @return Включен ли захват
+     */
+    public boolean is_on() {return capture_motor.getPower() != 0;}
+
+    /**
+     * Переключает на обратное вращение захват
+     */
+    public void revers() {capture_power = -capture_power;}
 }

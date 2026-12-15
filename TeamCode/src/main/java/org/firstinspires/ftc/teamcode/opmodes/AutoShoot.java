@@ -38,11 +38,11 @@ public class AutoShoot extends LinearOpMode {
         telemetry.addData("погрешность передвижения", MechTrain.delta);
 
         mechTrain.auto_move_p(plate/2, plate/2, 0);
-        cannon.cannon_on_off();
-        conveyor.conveyor_on_off();
+        cannon.on_off();
+        conveyor.on_off();
         sleep(35000);
-        cannon.cannon_on_off();
-        conveyor.conveyor_on_off();
+        cannon.on_off();
+        conveyor.on_off();
         mechTrain.auto_move_p(plate/2, 0, 0);
     }
 }

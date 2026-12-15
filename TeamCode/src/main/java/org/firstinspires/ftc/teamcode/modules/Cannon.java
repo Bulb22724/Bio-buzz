@@ -25,24 +25,36 @@ public class Cannon {
         linkedGate = gate;
     }
 
-    //включение-выключение пушки с задержкой после запуска
-    public void cannon_on_off() {
+    /**
+     * Включает/выключает пушку
+     */
+    public void on_off() {
         cannon_on = !cannon_on;
         cannon_motor.setPower(cannon_on ? cannon_power : 0);
     }
-    public void revers_cannon() {cannon_power = 0.6 - cannon_power;}
-    //возращает раскрутился ли мотор на свою максимальную скорость
-    public boolean is_cannon_ready() {
-        double current_speed = velocity_cannon();
+    /**
+     * Переключает на обратное вращение колесо пушки
+     */
+    public void cannon_revers() {cannon_power = 0.6 - cannon_power;}
+
+    /**
+     * @return Раскручена ли колесо пушки на свою максимальную скорость
+     */
+    public boolean is_ready() {
+        double current_speed = velocity();
         double max_velocity_now = VELOCITY_AT_12V * volt_sensor.getVoltage() / 12;
         return abs(current_speed) >= max_velocity_now - DELTA_VELOCITY;
     }
 
-    // возвращает вращается ли колесо пушки
-    public boolean is_cannon_on() {return cannon_on;}
+    /**
+     * @return включена ли пушка
+     */
+    public boolean is_on() {return cannon_on;}
 
-    // возвращает скорость колеса пушки
-    public double velocity_cannon() {return cannon_motor.getVelocity();}
+    /**
+     * @return скорость пушки в данный момент
+     */
+    public double velocity() {return cannon_motor.getVelocity();}
 
     /**
      * Проверить, является ли скорость мотора стрельбы достаточной
@@ -55,6 +67,6 @@ public class Cannon {
             нет             да                да
             нет             нет               да
          */
-        linkedGate.setExtended(!(cannon_on && is_cannon_ready()));
+        linkedGate.setExtended(!(cannon_on && is_ready()));
     }
 }

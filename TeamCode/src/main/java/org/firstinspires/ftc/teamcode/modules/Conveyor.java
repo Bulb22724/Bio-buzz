@@ -9,8 +9,19 @@ public class Conveyor {
     public Conveyor (LinearOpMode opMode, String conveyor_name){
         conveyor_motor = opMode.hardwareMap.get(DcMotorEx.class, conveyor_name);
     }
-    public boolean conveyor_on() {return (conveyor_motor.getPower() != 0);}
-    public void conveyor_on_off() {conveyor_motor.setPower(conveyor_on() ? conveyor_power : 0);}
-    public void revers_conveyor() {conveyor_power = -conveyor_power;}
+
+    /**
+     * @return Включен ли конвейер
+     */
+    public boolean is_on() {return (conveyor_motor.getPower() != 0);}
+
+    /**
+     * Включает/выключает конвейер
+     */
+    public void on_off() {conveyor_motor.setPower(is_on() ? conveyor_power : 0);}
+    /**
+     * Переключает на обратное вращение конвейер
+     */
+    public void revers() {conveyor_power = -conveyor_power;}
 
 }
