@@ -14,18 +14,18 @@ public class Cannon {
     public static final double DELTA_VELOCITY = 40;
     public final DcMotorEx cannon_motor;
     private final VoltageSensor volt_sensor;
-    private final CannonGate linkedGate;
-
+    //private final CannonGate linkedGate;
+    private static double cannon_power = -1;
     public Cannon(LinearOpMode opMode, String motor_name, CannonGate gate) {
         cannon_motor = opMode.hardwareMap.get(DcMotorEx.class, motor_name);
         volt_sensor = opMode.hardwareMap.voltageSensor.iterator().next();
-        linkedGate = gate;
+        //linkedGate = gate;
     }
 
     //включение-выключение пушки с задержкой после запуска
     public void cannon_on_off() {
         cannon_on = !cannon_on;
-        cannon_motor.setPower(cannon_on ? 1 : 0);
+        cannon_motor.setPower(cannon_on ? cannon_power : 0);
     }
     //возращает раскрутился ли мотор на свою максимальную скорость
     public boolean is_cannon_ready() {
@@ -33,10 +33,11 @@ public class Cannon {
         double max_velocity_now = VELOCITY_AT_12V * volt_sensor.getVoltage() / 12;
         return current_speed >= max_velocity_now - DELTA_VELOCITY;
     }
-
     // возвращает вращается ли колесо пушки
     public boolean is_cannon_on() {return cannon_on;}
-
+    public void cannon_revers() {
+        cannon_power = 1.4 - cannon_power;
+    }
     // возвращает скорость колеса пушки
     public double velocity_cannon() {return cannon_motor.getVelocity();}
 
@@ -51,6 +52,6 @@ public class Cannon {
             нет             да                да
             нет             нет               да
          */
-        linkedGate.setExtended(!(cannon_on && is_cannon_ready()));
+        //linkedGate.setExtended(!(cannon_on && is_cannon_ready()));
     }
 }

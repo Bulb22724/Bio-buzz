@@ -16,7 +16,7 @@ public class Conveyor {
     }
 
     public void setState(boolean newState) {
-        conveyor_motor.setPower(newState ? 1 : 0);
+        conveyor_motor.setPower(newState ? -1 : 0);
         enabled = newState;
     }
 

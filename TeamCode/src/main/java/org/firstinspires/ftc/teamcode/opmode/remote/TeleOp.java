@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.modules.Cannon;
 import org.firstinspires.ftc.teamcode.modules.CannonGate;
+import org.firstinspires.ftc.teamcode.modules.Conveyor;
 import org.firstinspires.ftc.teamcode.modules.MechTrain;
 import org.firstinspires.ftc.teamcode.modules.Zaxvat;
 
@@ -20,6 +21,7 @@ public class TeleOp extends LinearOpMode {
         pollenGate = new CannonGate(this, "pollenGate");
         Cannon cannon = new Cannon(this, "cannon_motor", pollenGate);
         Zaxvat zaxvat = new Zaxvat(this, "zaxvat_motor");
+        Conveyor conveyor = new Conveyor(this, "pollen_conveyor");
         waitForStart();
 
         pollenGate.setExtended(true);
@@ -37,11 +39,19 @@ public class TeleOp extends LinearOpMode {
         while (opModeIsActive()) {
             mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
 
-            if (gamepad1.a && !last_g1a) {cannon.cannon_on_off();}
+            if (gamepad1.a && !last_g1a) {
+                cannon.cannon_on_off();
+                conveyor.toggle();
+            }
             
-            if (gamepad1.b && !last_g1b) {zaxvat.capture();}
+            if (gamepad1.b && !last_g1b) {
+                zaxvat.capture();
+                conveyor.toggle();
+                cannon.cannon_revers();
+                cannon.cannon_on_off();
+            }
 
-            if (gamepad1.x && !last_g1x) pollenGate.toggle();
+            //if (gamepad1.x && !last_g1x) pollenGate.toggle();
 
             last_g1a = gamepad1.a;
             last_g1b = gamepad1.b;

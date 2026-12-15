@@ -88,7 +88,7 @@ public class MechTrain {
         double er_b_r = tr - back_right.getCurrentPosition();
 
         double efull_f_l = ey_f_l - ex_f_l + er_f_l;
-        double efull_f_r = -ey_f_r - ex_f_r + er_f_r;
+        double efull_f_r = -ey_f_r + ex_f_r + er_f_r;
         double efull_b_l = ey_b_l + ex_b_l + er_b_l;
         double efull_b_r = -ey_b_r + ex_b_r + er_b_r;
 

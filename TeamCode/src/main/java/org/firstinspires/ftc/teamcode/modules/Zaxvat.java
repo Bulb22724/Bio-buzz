@@ -18,7 +18,7 @@ public class Zaxvat {
             capture_motor.setPower(0);
             capture_on = false;
         } else {
-            capture_motor.setPower(1);
+            capture_motor.setPower(0.7);
             capture_on = true;
         }
     }

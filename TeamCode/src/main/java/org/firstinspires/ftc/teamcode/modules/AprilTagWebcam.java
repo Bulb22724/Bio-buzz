@@ -16,9 +16,9 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 import java.util.List;
 
 public class AprilTagWebcam {
-    private AprilTagProcessor processor;
-    private VisionPortal portal;
-    private Telemetry telemetry;
+    private final AprilTagProcessor processor;
+    private final VisionPortal portal;
+    private final Telemetry telemetry;
 
     public AprilTagWebcam(LinearOpMode opMode) {
         this.telemetry = opMode.telemetry;
