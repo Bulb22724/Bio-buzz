@@ -3,7 +3,11 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.teamcode.modules.Cannon;
+import org.firstinspires.ftc.teamcode.modules.CannonGate;
+import org.firstinspires.ftc.teamcode.modules.Conveyor;
+import org.firstinspires.ftc.teamcode.modules.MechTrain;
 
 @Autonomous
 

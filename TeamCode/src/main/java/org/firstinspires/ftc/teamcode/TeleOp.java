@@ -1,6 +1,12 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+
+import org.firstinspires.ftc.teamcode.modules.Cannon;
+import org.firstinspires.ftc.teamcode.modules.CannonGate;
+import org.firstinspires.ftc.teamcode.modules.Conveyor;
+import org.firstinspires.ftc.teamcode.modules.MechTrain;
+
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group = "LinearOpMode")
 public class TeleOp extends LinearOpMode {
     boolean last_g1a = false;
