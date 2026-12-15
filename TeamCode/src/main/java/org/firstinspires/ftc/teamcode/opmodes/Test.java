@@ -1,8 +1,11 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+
+import org.firstinspires.ftc.teamcode.modules.Zaxvat;
+
 @com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "Test", group = "LinearOpMode")
-public class test extends LinearOpMode {
+public class Test extends LinearOpMode {
     boolean last_g1a = false;
     boolean last_g1x = false;
     boolean last_g1b = false;

@@ -1,13 +1,11 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.modules;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
-import org.firstinspires.ftc.teamcode.modules.Cannon;
-
 
 public class Zaxvat {
-    DcMotor capture_motor;
+    public DcMotor capture_motor;
     Cannon cannon;
     public static double capture_power = 0.8;
     public Zaxvat(LinearOpMode opMode, String motor_name) {
