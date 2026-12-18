@@ -20,6 +20,7 @@ public class TeleOp extends LinearOpMode {
     boolean last_g1x = false;
     boolean last_g1b = false;
     private CannonGate pollenGate;
+    //    double retractTime = 1;
 
     //запуск режима телеопа
     public void runOpMode() throws InterruptedException {
@@ -32,20 +33,23 @@ public class TeleOp extends LinearOpMode {
         waitForStart();
 
         pollenGate.setExtended(true);
-        ElapsedTime retractTimer = null;
+//        ElapsedTime retractTimer = new ElapsedTime();
 
-        telemetry.addLine("Управление ездой на левый стик");
-        telemetry.addLine("a включает и вторым нажатием выключает пушку");
-        telemetry.addLine("b включает и вторым нажатием выключает захват");
-        telemetry.addLine("x переключает заслонку пыльцы");
-        telemetry.addLine("");
-        telemetry.addData("заслонка пыльцы закрыта", pollenGate::getCurrentlyExtended);
-        telemetry.addData("состояние заслонки пыльцы", pollenGate.servo::getPosition);
-        telemetry.addData("стреляло по идее включено", cannon::is_on);
-        telemetry.addData("мощность на стреляле", cannon.cannon_motor::getPower);
-        telemetry.addData("захват включен", zaxvat::is_on);
+
 
         while (opModeIsActive()) {
+
+            telemetry.addLine("Управление ездой на левый стик");
+            telemetry.addLine("a включает и вторым нажатием выключает пушку и подаёт мячи");
+            telemetry.addLine("b включает и вторым нажатием выключает захват");
+            telemetry.addLine("x останавливает всё");
+            telemetry.addLine("");
+            //telemetry.addData("заслонка пыльцы закрыта", pollenGate::getCurrentlyExtended);
+            //telemetry.addData("состояние заслонки пыльцы", pollenGate.servo::getPosition);
+            telemetry.addData("стреляло по идее включено", cannon.is_on);
+            telemetry.addData("мощность на стреляле", cannon.cannon_motor::getPower);
+            telemetry.addData("захват включен", zaxvat.is_on);
+
             mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
 
             if (gamepad1.a && !last_g1a) {
@@ -58,22 +62,29 @@ public class TeleOp extends LinearOpMode {
                 cannon.cannon_revers(); //в случае появления заслонки удалить эту и следущую строку
                 cannon.on_off();
                 conveyor.on_off();
-
+            }
                 // тут задумка такова: предлагают перед началом стрельбы временно
                 // включить конвеер и стрельбу в обратном направлении, чтобы
                 // оттащить ИЭ от пушки (стоя там, он плохо летит).
                 // возможно дело в проводке или конфиге (но скорее в логике), но
                 // мы не смогли сделать так, чтобы это нормально работало.
                 // TODO: доделать.
-                /*if (!zaxvat.is_on()) {
-                    conveyor.revers();
-                    cannon.cannon_revers();
+//                if (!zaxvat.is_on) {
+//                    retractTimer.reset();
+//                    conveyor.revers();
+//                    cannon.cannon_revers();
+//                }
+//            }
+//            if ((retractTimer.seconds() >= retractTime) && (!zaxvat.is_on)){
+//                zaxvat.capture_motor.setPower(0);
+//            }
 
-                    retractTimer = new ElapsedTime(0);
-                }*/
+            if (gamepad1.x && !last_g1x){
+                zaxvat.off();
+                cannon.off();
+                conveyor.off();
             }
-
-            //if (gamepad1.x && !last_g1x) pollenGate.toggle();
+//                pollenGate.toggle();
 
             last_g1a = gamepad1.a;
             last_g1b = gamepad1.b;
@@ -86,7 +97,7 @@ public class TeleOp extends LinearOpMode {
                 cannon.cannon_revers();
             }*/
 
-            cannon.testVelocityAndSetGate();
+//            cannon.testVelocityAndSetGate();
             telemetry.update();
         }
     }
