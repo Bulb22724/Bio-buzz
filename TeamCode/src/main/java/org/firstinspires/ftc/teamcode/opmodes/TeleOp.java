@@ -35,7 +35,9 @@ public class TeleOp extends LinearOpMode {
         pollenGate.setExtended(true);
 //        ElapsedTime retractTimer = new ElapsedTime();
 
-
+        telemetry.addData("стреляло по идее включено", () -> cannon.is_on);
+        telemetry.addData("мощность на стреляле", cannon.cannon_motor::getPower);
+        telemetry.addData("захват включен", () -> zaxvat.is_on);
 
         while (opModeIsActive()) {
 
@@ -47,9 +49,6 @@ public class TeleOp extends LinearOpMode {
             telemetry.addLine("");
             //telemetry.addData("заслонка пыльцы закрыта", pollenGate::getCurrentlyExtended);
             //telemetry.addData("состояние заслонки пыльцы", pollenGate.servo::getPosition);
-            telemetry.addData("стреляло по идее включено", cannon.is_on);
-            telemetry.addData("мощность на стреляле", cannon.cannon_motor::getPower);
-            telemetry.addData("захват включен", zaxvat.is_on);
 
             mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
 
@@ -80,7 +79,7 @@ public class TeleOp extends LinearOpMode {
 //                zaxvat.capture_motor.setPower(0);
 //            }
 
-            if (gamepad1.x && !last_g1x){
+            if (gamepad1.x && !last_g1x) {
                 zaxvat.off();
                 cannon.off();
                 conveyor.off();
