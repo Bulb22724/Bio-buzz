@@ -40,6 +40,7 @@ public class TeleOp extends LinearOpMode {
         while (opModeIsActive()) {
 
             telemetry.addLine("Управление ездой на левый стик");
+            telemetry.addLine("управление конвеером на крестовину");
             telemetry.addLine("a включает и вторым нажатием выключает пушку и подаёт мячи");
             telemetry.addLine("b включает и вторым нажатием выключает захват");
             telemetry.addLine("x останавливает всё");
@@ -98,6 +99,17 @@ public class TeleOp extends LinearOpMode {
             }*/
 
 //            cannon.testVelocityAndSetGate();
+
+            if (gamepad1.dpad_up){
+                conveyor.conveyor_motor.setPower(conveyor.conveyor_power);
+            }
+            if (gamepad1.dpad_down){
+                conveyor.conveyor_motor.setPower(-conveyor.conveyor_power);
+            }
+            if (!gamepad1.dpad_up && !gamepad1.dpad_down){
+                conveyor.conveyor_motor.setPower(0);
+            }
+
             telemetry.update();
         }
     }

@@ -17,7 +17,7 @@ public class Cannon {
     public final DcMotorEx cannon_motor;
     private final VoltageSensor volt_sensor;
     private final CannonGate linkedGate;
-    private static double cannon_power = -0.8;
+    private static double cannon_power = -1;
 
     public Cannon(LinearOpMode opMode, String motor_name, CannonGate gate) {
         cannon_motor = opMode.hardwareMap.get(DcMotorEx.class, motor_name);
@@ -35,7 +35,7 @@ public class Cannon {
     /**
      * Переключает на обратное вращение колесо пушки
      */
-    public void cannon_revers() {cannon_power = 0.6 - cannon_power;}
+    public void cannon_revers() {cannon_power = -0.6 - cannon_power;}
 
     /**
      * @return Раскручена ли колесо пушки на свою максимальную скорость
