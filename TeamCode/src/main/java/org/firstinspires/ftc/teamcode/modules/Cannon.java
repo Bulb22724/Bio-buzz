@@ -13,14 +13,14 @@ public class Cannon {
     //скорость пушки при 12 вольтах
     public static double VELOCITY_AT_12V = -1500;
     // погрешность в скорости пушки
-    public static final double DELTA_VELOCITY = 40;
+    public static double DELTA_VELOCITY = 80;
     public final DcMotorEx cannon_motor;
     private final VoltageSensor volt_sensor;
     private final CannonGate linkedGate;
     private static double cannon_power = -1;
     public double sign;
-
-    public double kP;
+    public static double kP = 0.005;
+    public double velocityDif;
 
     public Cannon(LinearOpMode opMode, String motor_name, CannonGate gate) {
         cannon_motor = opMode.hardwareMap.get(DcMotorEx.class, motor_name);
@@ -75,13 +75,12 @@ public class Cannon {
         is_on = false;
     }
     public void velocityControl(){
-        double velocityDif = VELOCITY_AT_12V - velocity();
+        velocityDif = VELOCITY_AT_12V - velocity();
         sign = Math.signum(velocityDif);
         if (Math.abs(velocityDif) > DELTA_VELOCITY){
-            kP = 0.75;
-            cannon_power -= kP * sign;
+            cannon_power += kP * sign;
             cannon_power = Math.max(-1, Math.min(1, cannon_power));
-
         }
+        cannon_motor.setPower(cannon_power);
     }
 }

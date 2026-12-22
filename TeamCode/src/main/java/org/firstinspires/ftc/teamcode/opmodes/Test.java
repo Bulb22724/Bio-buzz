@@ -28,13 +28,14 @@ public class Test extends LinearOpMode {
         telemetry.addData("мощность на стреляле", cannon.cannon_motor::getPower);
         telemetry.addData("стреляло включено", () -> cannon.is_on);
         telemetry.addData("настройка мощности на пушке", () -> cannon.sign * cannon.kP);
+        telemetry.addData("разница целевой и настоящей скорости", () -> cannon.velocityDif);
         telemetry.addData("мощность на захвате", zaxvat.capture_motor::getPower);
 
         while (opModeIsActive()) {
             //mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger + gamepad1.right_trigger);
 
             if (cannon.is_on){cannon.velocityControl();}
-            else {cannon.off();}
+            //else {cannon.off();}
             if (gamepad1.a && !last_g1a) {cannon.on_off();}
 
             //if (gamepad1.x && !last_g1x) pollenGate.toggle();
@@ -47,6 +48,9 @@ public class Test extends LinearOpMode {
 
 
             zaxvat.capture_motor.setPower(gamepad1.right_stick_y);
+            if (!cannon.is_on) {
+                cannon.cannon_motor.setPower(gamepad1.left_stick_y);
+            }
 
             //cannon.testVelocityAndSetGate(pollenGate);
             telemetry.update();
