@@ -11,13 +11,16 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 public class Cannon {
     public boolean is_on = false;
     //скорость пушки при 12 вольтах
-    public static final double VELOCITY_AT_12V = 1800;
+    public static double VELOCITY_AT_12V = -1500;
     // погрешность в скорости пушки
     public static final double DELTA_VELOCITY = 40;
     public final DcMotorEx cannon_motor;
     private final VoltageSensor volt_sensor;
     private final CannonGate linkedGate;
     private static double cannon_power = -1;
+    public double sign;
+
+    public double kP;
 
     public Cannon(LinearOpMode opMode, String motor_name, CannonGate gate) {
         cannon_motor = opMode.hardwareMap.get(DcMotorEx.class, motor_name);
@@ -35,7 +38,9 @@ public class Cannon {
     /**
      * Переключает на обратное вращение колесо пушки
      */
-    public void cannon_revers() {cannon_power = -0.6 - cannon_power;}
+    public void revers() {cannon_power = 0.4;}
+    public void forward_direction() {cannon_power = -1;}
+
 
     /**
      * @return Раскручена ли колесо пушки на свою максимальную скорость
@@ -68,5 +73,15 @@ public class Cannon {
     public void off(){
         cannon_motor.setPower(0);
         is_on = false;
+    }
+    public void velocityControl(){
+        double velocityDif = VELOCITY_AT_12V - velocity();
+        sign = Math.signum(velocityDif);
+        if (Math.abs(velocityDif) > DELTA_VELOCITY){
+            kP = 0.75;
+            cannon_power -= kP * sign;
+            cannon_power = Math.max(-1, Math.min(1, cannon_power));
+
+        }
     }
 }

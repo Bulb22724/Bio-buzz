@@ -10,7 +10,7 @@ import org.firstinspires.ftc.teamcode.modules.MechTrain;
 
 @Autonomous
 
-public class AutoForward extends LinearOpMode {
+public class AutoRight extends LinearOpMode {
     int target = 100;
     //длина/ширина 1 плитки в мм
     int plate = 610;

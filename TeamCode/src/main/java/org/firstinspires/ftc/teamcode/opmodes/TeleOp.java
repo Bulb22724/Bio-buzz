@@ -29,6 +29,7 @@ public class TeleOp extends LinearOpMode {
         Cannon cannon = new Cannon(this, "cannon_motor", pollenGate);
         Zaxvat zaxvat = new Zaxvat(this, "zaxvat_motor");
         Conveyor conveyor = new Conveyor(this, "conveyorMotor");
+        ElapsedTime timer = new ElapsedTime();
 
         waitForStart();
 
@@ -59,9 +60,17 @@ public class TeleOp extends LinearOpMode {
             //включает захват и конвейер, переключает пушку на обратное вращение для отталкивания мячей
             if (gamepad1.b && !last_g1b) {
                 zaxvat.on_off();
-                cannon.cannon_revers(); //в случае появления заслонки удалить эту и следущую строку
+                cannon.revers(); //в случае появления заслонки удалить эту и следущую строку
                 cannon.on_off();
+                if (conveyor.is_on()) {
+                    conveyor.revers();
+                    while (opModeIsActive() & timer.milliseconds() < 50) {
+                        mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
+                    }
+                }
+
                 conveyor.on_off();
+
             }
                 // тут задумка такова: предлагают перед началом стрельбы временно
                 // включить конвеер и стрельбу в обратном направлении, чтобы

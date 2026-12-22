@@ -11,7 +11,7 @@ public class Zaxvat {
     Cannon cannon;
 
 
-    public static double capture_power = 0.8;
+    public static double capture_power = 0.7;
 
     public boolean is_on;
     public Zaxvat(LinearOpMode opMode, String motor_name) {

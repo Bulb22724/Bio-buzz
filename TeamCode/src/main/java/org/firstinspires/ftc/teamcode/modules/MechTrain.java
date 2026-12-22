@@ -91,15 +91,15 @@ public class MechTrain {
      */
     public List<Double> calc_e(int tx, int ty, int tr){
         //рассчитывает ошибки для каждого мотора по оси x
-        double ex_f_l = tx - front_left.getCurrentPosition();
-        double ex_f_r = tx - front_right.getCurrentPosition();
+        double ex_f_l = tx + front_left.getCurrentPosition();
+        double ex_f_r = tx + front_right.getCurrentPosition();
         double ex_b_l = tx - back_left.getCurrentPosition();
         double ex_b_r = tx - back_right.getCurrentPosition();
         //рассчитывает ошибки для каждого мотора по оси y
         double ey_f_l = ty - front_left.getCurrentPosition();
-        double ey_f_r = ty - front_right.getCurrentPosition();
+        double ey_f_r = ty + front_right.getCurrentPosition();
         double ey_b_l = ty - back_left.getCurrentPosition();
-        double ey_b_r = ty - back_right.getCurrentPosition();
+        double ey_b_r = ty + back_right.getCurrentPosition();
         //рассчитывает ошибки для каждого мотора для поворота робота
         double er_f_l = tr - front_left.getCurrentPosition();
         double er_f_r = tr - front_right.getCurrentPosition();
@@ -107,7 +107,7 @@ public class MechTrain {
         double er_b_r = tr - back_right.getCurrentPosition();
         //рассчитывает ошибки для каждого мотора
         double efull_f_l = ey_f_l - ex_f_l + er_f_l;
-        double efull_f_r = -ey_f_r + ex_f_r + er_f_r;
+        double efull_f_r = -ey_f_r - ex_f_r + er_f_r;
         double efull_b_l = ey_b_l + ex_b_l + er_b_l;
         double efull_b_r = -ey_b_r + ex_b_r + er_b_r;
 
@@ -137,10 +137,10 @@ public class MechTrain {
         double e_b_r = list_e.get(3);
 
         while (opMode.opModeIsActive() &&
-                ((e_f_l > delta) ||
-                (-e_f_r > delta) ||
-                (e_b_l > delta) ||
-                (-e_b_r > delta))) {
+                (abs(e_f_l) > delta) ||
+                (abs(e_f_r) > delta) ||
+                (abs(e_b_l) > delta) ||
+                (abs(e_b_r) > delta)) {
 
             list_e = calc_e(target_x, target_y, target_r);
 

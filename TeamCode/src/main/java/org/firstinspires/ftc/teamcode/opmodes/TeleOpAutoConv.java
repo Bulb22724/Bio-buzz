@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.modules.Cannon;
 import org.firstinspires.ftc.teamcode.modules.CannonGate;
@@ -9,7 +10,7 @@ import org.firstinspires.ftc.teamcode.modules.Conveyor;
 import org.firstinspires.ftc.teamcode.modules.MechTrain;
 import org.firstinspires.ftc.teamcode.modules.Zaxvat;
 
-@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOp", group = "LinearOpMode")
+@com.qualcomm.robotcore.eventloop.opmode.TeleOp(name = "TeleOpAutoConv", group = "LinearOpMode")
 @Config
 public class TeleOpAutoConv extends LinearOpMode {
 
@@ -27,6 +28,7 @@ public class TeleOpAutoConv extends LinearOpMode {
         Cannon cannon = new Cannon(this, "cannon_motor", pollenGate);
         Zaxvat zaxvat = new Zaxvat(this, "zaxvat_motor");
         Conveyor conveyor = new Conveyor(this, "conveyorMotor");
+        ElapsedTime timer = new ElapsedTime();
 
         waitForStart();
 
@@ -50,15 +52,29 @@ public class TeleOpAutoConv extends LinearOpMode {
             mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
 
             if (gamepad1.a && !last_g1a) {
+                cannon.forward_direction();
                 cannon.on_off();
+                timer.reset();
+                while (opModeIsActive() && !cannon.is_ready() && !gamepad1.x) {
+                    mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
+                    last_g1a = gamepad1.a;
+                }
                 conveyor.on_off();
             }
             //включает захват и конвейер, переключает пушку на обратное вращение для отталкивания мячей
             if (gamepad1.b && !last_g1b) {
                 zaxvat.on_off();
-                cannon.cannon_revers(); //в случае появления заслонки удалить эту и следущую строку
+                cannon.revers(); //в случае появления заслонки удалить эту и следущую строку
                 cannon.on_off();
-                conveyor.on_off();
+                if (conveyor.is_on()) {
+                    conveyor.conveyor_motor.setPower(1);
+                    timer.reset();
+                    while (opModeIsActive() & timer.milliseconds() < 500) {
+                        mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
+                    }
+                    conveyor.on_off();
+                }
+                else {conveyor.on_off();}
             }
 
             if (gamepad1.x && !last_g1x){
