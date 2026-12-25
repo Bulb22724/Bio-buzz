@@ -18,12 +18,16 @@ public class AutoShoot extends LinearOpMode {
     private MechTrain mechTrain;
     private Cannon cannon;
     private CannonGate pollenGate;
+    private ElapsedTime timer;
 
     public void runOpMode()  throws InterruptedException{
         mechTrain = new MechTrain(this);
         pollenGate = new CannonGate(this, "pollenGate");
         Conveyor conveyor = new Conveyor(this, "conveyor_motor");
         cannon = new Cannon(this, "cannon_motor", pollenGate);
+        timer = new ElapsedTime();
+        
+
         waitForStart();
         telemetry.addData("мощность fl", mechTrain.front_left::getPower);
         telemetry.addData("мощность fr", mechTrain.front_right::getPower);
@@ -40,7 +44,8 @@ public class AutoShoot extends LinearOpMode {
         mechTrain.auto_move_p(plate/2, plate/2, 0);
         cannon.on_off();
         conveyor.on_off();
-        sleep(35000);
+        timer.reset();
+        while (timer.seconds < 5 & opModeIsActive()) {}
         cannon.on_off();
         conveyor.on_off();
         mechTrain.auto_move_p(plate/2, 0, 0);

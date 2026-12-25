@@ -55,7 +55,7 @@ public class TeleOpAutoConv extends LinearOpMode {
                 cannon.forward_direction();
                 cannon.on_off();
                 timer.reset();
-                while (opModeIsActive() && !cannon.is_ready() && !gamepad1.x) {
+                while (opModeIsActive() && !cannon.is_ready() && (gamepad1.a && !last_g1a)) {
                     mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
                     last_g1a = gamepad1.a;
                 }
