@@ -19,7 +19,9 @@ public class TeleOp extends LinearOpMode {
     boolean last_g1a = false;
     boolean last_g1x = false;
     boolean last_g1b = false;
+    boolean last_g1y = false;
     private CannonGate pollenGate;
+    boolean gateExtended = true;
     //    double retractTime = 1;
 
     //запуск режима телеопа
@@ -33,7 +35,7 @@ public class TeleOp extends LinearOpMode {
 
         waitForStart();
 
-        pollenGate.setExtended(true);
+        pollenGate.setExtended(gateExtended);
 //        ElapsedTime retractTimer = new ElapsedTime();
 
         telemetry.addData("стреляло по идее включено", () -> cannon.is_on);
@@ -53,6 +55,9 @@ public class TeleOp extends LinearOpMode {
 
             mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
 
+            if (cannon.is_on){
+                cannon.velocityControl();
+            }
             if (gamepad1.a && !last_g1a) {
                 cannon.on_off();
                 conveyor.on_off();
@@ -60,8 +65,6 @@ public class TeleOp extends LinearOpMode {
             //включает захват и конвейер, переключает пушку на обратное вращение для отталкивания мячей
             if (gamepad1.b && !last_g1b) {
                 zaxvat.on_off();
-                cannon.revers(); //в случае появления заслонки удалить эту и следущую строку
-                cannon.on_off();
                 if (conveyor.is_on()) {
                     conveyor.revers();
                     while (opModeIsActive() & timer.milliseconds() < 50) {
@@ -95,9 +98,7 @@ public class TeleOp extends LinearOpMode {
             }
 //                pollenGate.toggle();
 
-            last_g1a = gamepad1.a;
-            last_g1b = gamepad1.b;
-            last_g1x = gamepad1.x;
+
 
             /*if (retractTimer != null
                     && retractTimer.time(TimeUnit.SECONDS) > retractDurationSeconds) {
@@ -117,6 +118,18 @@ public class TeleOp extends LinearOpMode {
             if (!gamepad1.dpad_up && !gamepad1.dpad_down){
                 conveyor.conveyor_motor.setPower(0);
             }
+
+            if (gamepad1.y && !last_g1y){
+                gateExtended = !gateExtended;
+                pollenGate.setExtended(gateExtended);
+            }
+            last_g1y = gamepad1.y;
+
+
+
+            last_g1a = gamepad1.a;
+            last_g1b = gamepad1.b;
+            last_g1x = gamepad1.x;
 
             telemetry.update();
         }

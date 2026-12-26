@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.modules.Cannon;
 import org.firstinspires.ftc.teamcode.modules.CannonGate;
@@ -45,9 +46,9 @@ public class AutoShoot extends LinearOpMode {
         cannon.on_off();
         conveyor.on_off();
         timer.reset();
-        while (timer.seconds < 5 & opModeIsActive()) {}
-        cannon.on_off();
-        conveyor.on_off();
+        while (timer.seconds() < 5 && opModeIsActive()) {}
+        cannon.off();
+        conveyor.off();
         mechTrain.auto_move_p(plate/2, 0, 0);
     }
 }

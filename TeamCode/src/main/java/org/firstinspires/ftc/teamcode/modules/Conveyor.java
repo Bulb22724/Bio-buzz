@@ -10,7 +10,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 @Config
 public class Conveyor {
     public final DcMotorEx conveyor_motor;
-    public static double conveyor_power = -0.6;
+    public static double conveyor_power = 0.6;
     ElapsedTime timer;
     public static boolean is_on = false;
     LinearOpMode opMode;

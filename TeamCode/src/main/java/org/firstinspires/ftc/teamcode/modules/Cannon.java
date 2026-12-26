@@ -11,7 +11,7 @@ import com.qualcomm.robotcore.hardware.VoltageSensor;
 public class Cannon {
     public boolean is_on = false;
     //скорость пушки при 12 вольтах
-    public static double VELOCITY_AT_12V = -1500;
+    public static double VELOCITY_AT_12V = -2000;
     // погрешность в скорости пушки
     public static double DELTA_VELOCITY = 80;
     public final DcMotorEx cannon_motor;
@@ -67,7 +67,7 @@ public class Cannon {
             нет             да                да
             нет             нет               да
          */
-        //linkedGate.setExtended(!(cannon_on && is_cannon_ready()));
+        linkedGate.setExtended(!(is_on && is_ready()));
     }
 
     public void off(){

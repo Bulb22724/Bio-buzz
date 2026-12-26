@@ -18,6 +18,8 @@ public class TeleOpAutoConv extends LinearOpMode {
     boolean last_g1a = false;
     boolean last_g1x = false;
     boolean last_g1b = false;
+    //костыль
+    boolean costy = true;
     private CannonGate pollenGate;
     //    double retractTime = 1;
 
@@ -55,17 +57,18 @@ public class TeleOpAutoConv extends LinearOpMode {
                 cannon.forward_direction();
                 cannon.on_off();
                 timer.reset();
-                while (opModeIsActive() && !cannon.is_ready() && (gamepad1.a && !last_g1a)) {
+                while (opModeIsActive() && !cannon.is_ready() && (!gamepad1.a || last_g1a || costy)) {
                     mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
+                    costy = false; //многоуважемый Костя не трогайте
                     last_g1a = gamepad1.a;
                 }
+                costy = true;
                 conveyor.on_off();
+                cannon.testVelocityAndSetGate();
             }
             //включает захват и конвейер, переключает пушку на обратное вращение для отталкивания мячей
             if (gamepad1.b && !last_g1b) {
                 zaxvat.on_off();
-                cannon.revers(); //в случае появления заслонки удалить эту и следущую строку
-                cannon.on_off();
                 if (conveyor.is_on()) {
                     conveyor.conveyor_motor.setPower(1);
                     timer.reset();

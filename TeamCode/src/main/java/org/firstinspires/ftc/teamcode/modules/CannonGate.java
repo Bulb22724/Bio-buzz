@@ -1,14 +1,17 @@
 package org.firstinspires.ftc.teamcode.modules;
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.Servo;
+
+@Config
 
 /**
  *  Заслонка стрельбы
  */
 public class CannonGate {
-    public static final double EXTENDED_SERVO_POSITION = 0.5;
-    public static final double COLLAPSED_SERVO_POSITION = 0.8;
+    public static double EXTENDED_SERVO_POSITION = 0;
+    public static double COLLAPSED_SERVO_POSITION = 0.6;
     public final Servo servo;
 
     private boolean currentlyExtended;
