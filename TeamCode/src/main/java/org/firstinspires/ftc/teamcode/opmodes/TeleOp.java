@@ -66,7 +66,6 @@ public class TeleOp extends LinearOpMode {
             if (gamepad1.b && !last_g1b) {
                 zaxvat.on_off();
                 if (conveyor.is_on()) {
-                    conveyor.revers();
                     while (opModeIsActive() & timer.milliseconds() < 50) {
                         mechTrain.move(gamepad1.left_stick_x, gamepad1.left_stick_y, gamepad1.left_trigger - gamepad1.right_trigger);
                     }
